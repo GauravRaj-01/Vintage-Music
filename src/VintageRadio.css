@@ -1,0 +1,504 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.radio-app-wrapper {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: 'Share Tech Mono', monospace;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Keeps children aligned from the top */
+  position: relative;
+  background: 
+    radial-gradient(ellipse at center, rgba(218, 140, 42, 0.2) 0%, rgba(5, 5, 5, 0.85) 100%),
+    url('/images/scenery.png') no-repeat center center;
+  background-size: cover;
+}
+
+/* Ambient Warm Vignette */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(255, 170, 70, 0.12), transparent 75%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top Ambient Bar */
+.top-bar {
+  width: 100%;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: 0.85;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #f59e0b;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #f59e0b;
+}
+
+/* Center Aesthetic Hindi Title */
+.hero-title-box {
+  text-align: center;
+  margin-top: 0px;
+  margin-bottom: 10px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 6.5rem;
+  font-weight: 400;
+  color: #ffffff;
+  text-shadow: 
+    0 0 12px rgba(255, 255, 255, 0.6),
+    0 0 35px rgba(245, 158, 11, 0.4),
+    0 8px 25px rgba(0, 0, 0, 0.9);
+  line-height: 0.9;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.hero-bold {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  margin-top: -24px;
+  padding-left: 10px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(245, 158, 11, 0.6);
+}
+
+/* =======================================================
+   RETRO RADIO PLAYER CHASSIS
+======================================================= */
+.radio-container {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: linear-gradient(145deg, #4d2612 0%, #2b1307 100%);
+  padding: 10px;
+  border-radius: 16px;
+  border: 3px solid #6e3a1d;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.85),
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.8);
+  width: 92%;
+  max-width: 620px;
+}
+
+/* Inner Vintage Cream Panel */
+.radio-inner-panel {
+  background: linear-gradient(180deg, #ede3cf 0%, #d8caa9 100%);
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 2px solid #8e7855;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 14px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+  color: #2b1c10;
+}
+
+/* LEFT: Album Art & Controls */
+.left-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.art-frame {
+  position: relative;
+  width: 100%;
+  height: 125px;
+  background: #111;
+  border: 2px solid #5a422a;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px #000;
+}
+
+.art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.35) contrast(1.1);
+}
+
+.track-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,0.92) 0%, transparent 100%);
+  padding: 6px;
+  color: #f7e0b5;
+}
+
+.track-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.track-artist {
+  font-size: 9px;
+  color: #c9af82;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mechanical Push Buttons */
+.mechanical-buttons {
+  display: flex;
+  gap: 4px;
+  background: #b5a281;
+  padding: 3px;
+  border-radius: 5px;
+  border: 1px solid #756345;
+}
+
+.radio-btn {
+  flex: 1;
+  padding: 6px 0;
+  background: linear-gradient(180deg, #f7efe1 0%, #cfc0a2 100%);
+  border: 1px solid #7e6c4e;
+  border-radius: 3px;
+  color: #3b2817;
+  font-size: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #6e5b3f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.08s ease;
+}
+
+.radio-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #6e5b3f;
+  background: #c2b394;
+}
+
+/* RIGHT: Radio Tuner Frequency Scale & Knobs */
+.right-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Radio Glass Tuner Dial */
+.tuner-glass {
+  background: #181512;
+  border: 2px solid #5a422a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  position: relative;
+  height: 65px;
+  box-shadow: inset 0 0 15px #000;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.freq-numbers {
+  display: flex;
+  justify-content: space-between;
+  color: #e5b060;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.dial-track {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  border-bottom: 1px dashed rgba(229, 176, 96, 0.4);
+}
+
+.tuner-needle {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 22px;
+  background: #ff3311;
+  box-shadow: 0 0 8px #ff3311, 0 0 2px #fff;
+  transform: translateX(-50%);
+  transition: left 0.1s linear;
+  pointer-events: none;
+}
+
+.freq-bands {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  color: #8c7653;
+  text-transform: uppercase;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.knob-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.rotary-knob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaeb 30%, #c4b494 85%);
+  border: 2px solid #5a452c;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.4), inset 0 1px 2px #fff;
+  position: relative;
+  cursor: ns-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.knob-indicator {
+  position: absolute;
+  top: 4px;
+  width: 3px;
+  height: 10px;
+  background: #442a12;
+  border-radius: 2px;
+  transform-origin: bottom center;
+}
+
+.knob-label {
+  font-size: 7.5px;
+  font-weight: bold;
+  color: #553e26;
+  letter-spacing: 0.5px;
+}
+
+.mini-switches {
+  display: flex;
+  gap: 6px;
+}
+
+.switch-btn {
+  padding: 4px 8px;
+  background: #dfd2b5;
+  border: 1px solid #7c684a;
+  border-radius: 3px;
+  font-size: 11px;
+  color: #3b2817;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #7c684a;
+  font-weight: bold;
+}
+
+.switch-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.vintage-brand {
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #4a341c;
+  font-weight: 700;
+}
+
+.hidden-file-input {
+  display: none !important;
+}
+
+/* =======================================================
+   RESPONSIVE MEDIA QUERIES (MOBILE & TABLET SUPPORT)
+======================================================= */
+
+/* Small Laptops & Tablets (Max 768px) */
+@media (max-width: 768px) {
+  .top-bar {
+    padding: 12px 18px;
+    font-size: 11px;
+  }
+
+  .hero-script {
+    font-size: 4.8rem;
+  }
+
+  .hero-bold {
+    font-size: 1.4rem;
+    letter-spacing: 8px;
+    margin-top: -18px;
+  }
+
+  .radio-container {
+    width: 95%;
+  }
+
+  .radio-inner-panel {
+    grid-template-columns: 180px 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .art-frame {
+    height: 105px;
+  }
+}
+
+/* Mobile Screens (Smartphones: Max 540px) */
+@media (max-width: 540px) {
+  .radio-app-wrapper {
+    padding-bottom: 12px;
+    justify-content: space-between;
+  }
+
+  .top-bar {
+    padding: 10px 14px;
+    font-size: 9.5px;
+    letter-spacing: 1px;
+  }
+
+  .hero-title-box {
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+
+  .hero-script {
+    font-size: 3.4rem;
+  }
+
+  .hero-bold {
+    font-size: 1.05rem;
+    letter-spacing: 5px;
+    margin-top: -12px;
+    padding-left: 5px;
+  }
+
+  .radio-container {
+    width: 96%;
+    padding: 6px;
+    border-radius: 12px;
+    max-height: 65vh;
+    overflow-y: auto;
+  }
+
+  /* Switch grid to vertical stack */
+  .radio-inner-panel {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .art-frame {
+    height: 90px;
+  }
+
+  .track-title {
+    font-size: 11px;
+  }
+
+  .track-artist {
+    font-size: 8.5px;
+  }
+
+  .radio-btn {
+    padding: 5px 0;
+    font-size: 9px;
+  }
+
+  .tuner-glass {
+    height: 48px;
+    padding: 4px 6px;
+  }
+
+  .freq-numbers {
+    font-size: 8px;
+  }
+
+  .freq-bands {
+    font-size: 7px;
+  }
+
+  .tuner-needle {
+    height: 18px;
+  }
+
+  .controls-row {
+    margin-top: 4px;
+  }
+
+  .rotary-knob {
+    width: 36px;
+    height: 36px;
+  }
+
+  .knob-indicator {
+    top: 3px;
+    width: 2.5px;
+    height: 8px;
+  }
+
+  .knob-label {
+    font-size: 6.5px;
+  }
+
+  .vintage-brand {
+    font-size: 9.5px;
+  }
+
+  .switch-btn {
+    padding: 3px 6px;
+    font-size: 9px;
+  }
+}
