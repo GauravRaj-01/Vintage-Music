@@ -95,7 +95,7 @@ vintage-radio/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/GauravRaj-01/Vintage-Music.git
 cd vintage-radio
 ```
 
