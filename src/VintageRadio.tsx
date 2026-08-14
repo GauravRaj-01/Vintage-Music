@@ -63,7 +63,7 @@ export default function Vintageradio() {
   const [playlist, setPlaylist] = useState<Track[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [coverImg, setCoverImg] = useState<string>("/images/scenery1.png");
+  const [coverImg, setCoverImg] = useState<string>("/images/img1.jpeg");
   const [progressPercent, setProgressPercent] = useState<number>(0);
   const [volAngle, setVolAngle] = useState<number>(40);
   const [tuneAngle, setTuneAngle] = useState<number>(0);
