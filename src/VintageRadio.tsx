@@ -274,7 +274,8 @@ export default function Vintageradio() {
               </div>
 
               {/* Brand & File Buttons */}
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2px" }}>
+                <span className="radio-maker-tag">GAURAV</span>
                 <div className="vintage-brand">SUR TAAL</div>
                 <div className="mini-switches">
                   <button onClick={() => folderInputRef.current?.click()} className="switch-btn" title="Choose Music Folder">

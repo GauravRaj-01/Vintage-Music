@@ -16,12 +16,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* Keeps children aligned from the top */
+  justify-content: space-between;
   position: relative;
   background: 
     radial-gradient(ellipse at center, rgba(218, 140, 42, 0.2) 0%, rgba(5, 5, 5, 0.85) 100%),
     url('/images/scenery.png') no-repeat center center;
   background-size: cover;
+  padding: 0 0 24px 0;
 }
 
 /* Ambient Warm Vignette */
@@ -61,20 +62,19 @@
   box-shadow: 0 0 10px #f59e0b;
 }
 
-/* Center Aesthetic Hindi Title */
+/* Center Aesthetic Title */
 .hero-title-box {
   text-align: center;
-  margin-top: 0px;
-  margin-bottom: 10px;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-top: 10px;
 }
 
 .hero-script {
   font-family: 'Great Vibes', cursive;
-  font-size: 6.5rem;
+  font-size: 6.2rem;
   font-weight: 400;
   color: #ffffff;
   text-shadow: 
@@ -91,10 +91,10 @@
   font-size: 1.8rem;
   font-weight: 900;
   color: #ffffff;
-  letter-spacing: 10px;
+  letter-spacing: 12px;
   text-transform: uppercase;
   margin-top: -24px;
-  padding-left: 10px;
+  padding-left: 12px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(245, 158, 11, 0.6);
 }
 
@@ -102,10 +102,7 @@
    RETRO RADIO PLAYER CHASSIS
 ======================================================= */
 .radio-container {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
   z-index: 10;
   background: linear-gradient(145deg, #4d2612 0%, #2b1307 100%);
   padding: 10px;
@@ -142,7 +139,7 @@
 .art-frame {
   position: relative;
   width: 100%;
-  height: 125px;
+  height: 120px;
   background: #111;
   border: 2px solid #5a422a;
   border-radius: 6px;
@@ -222,10 +219,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
 }
 
-/* Radio Glass Tuner Dial */
 .tuner-glass {
   background: #181512;
   border: 2px solid #5a422a;
@@ -280,7 +275,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .knob-container {
@@ -328,11 +323,11 @@
 }
 
 .switch-btn {
-  padding: 4px 8px;
+  padding: 3px 6px;
   background: #dfd2b5;
   border: 1px solid #7c684a;
   border-radius: 3px;
-  font-size: 11px;
+  font-size: 10px;
   color: #3b2817;
   display: flex;
   align-items: center;
@@ -348,12 +343,27 @@
   box-shadow: none;
 }
 
+/* Engraved / Printed Vintage Maker Tag */
+.radio-maker-tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 3.5px;
+  color: #7a5e3f;
+  text-transform: uppercase;
+  opacity: 0.8;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  line-height: 1;
+  padding-left: 3.5px; /* Letter spacing balance */
+}
+
 .vintage-brand {
   font-family: 'Oswald', sans-serif;
   font-size: 11px;
   letter-spacing: 1.5px;
   color: #4a341c;
   font-weight: 700;
+  line-height: 1.1;
 }
 
 .hidden-file-input {
@@ -361,100 +371,65 @@
 }
 
 /* =======================================================
-   RESPONSIVE MEDIA QUERIES (MOBILE & TABLET SUPPORT)
+   RESPONSIVE MOBILE & TABLET MEDIA QUERIES
 ======================================================= */
 
-/* Small Laptops & Tablets (Max 768px) */
-@media (max-width: 768px) {
-  .top-bar {
-    padding: 12px 18px;
-    font-size: 11px;
-  }
-
-  .hero-script {
-    font-size: 4.8rem;
-  }
-
-  .hero-bold {
-    font-size: 1.4rem;
-    letter-spacing: 8px;
-    margin-top: -18px;
-  }
-
-  .radio-container {
-    width: 95%;
-  }
-
-  .radio-inner-panel {
-    grid-template-columns: 180px 1fr;
-    gap: 10px;
-    padding: 10px;
-  }
-
-  .art-frame {
-    height: 105px;
-  }
-}
-
-/* Mobile Screens (Smartphones: Max 540px) */
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   .radio-app-wrapper {
-    padding-bottom: 12px;
-    justify-content: space-between;
+    padding: 0 0 16px 0;
   }
 
   .top-bar {
-    padding: 10px 14px;
-    font-size: 9.5px;
+    padding: 12px 16px;
+    font-size: 10px;
     letter-spacing: 1px;
   }
 
+  /* Keep title visible in top-middle area */
   .hero-title-box {
     margin-top: 0;
-    margin-bottom: 4px;
   }
 
   .hero-script {
-    font-size: 3.4rem;
+    font-size: 4rem;
   }
 
   .hero-bold {
-    font-size: 1.05rem;
-    letter-spacing: 5px;
-    margin-top: -12px;
-    padding-left: 5px;
+    font-size: 1.15rem;
+    letter-spacing: 7px;
+    margin-top: -16px;
+    padding-left: 7px;
   }
 
+  /* Compact 2-column horizontal chassis */
   .radio-container {
-    width: 96%;
+    width: 95%;
+    max-width: 480px;
     padding: 6px;
     border-radius: 12px;
-    max-height: 65vh;
-    overflow-y: auto;
   }
 
-  /* Switch grid to vertical stack */
   .radio-inner-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: 135px 1fr;
     gap: 8px;
     padding: 8px;
   }
 
   .art-frame {
-    height: 90px;
+    height: 80px;
   }
 
   .track-title {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .track-artist {
-    font-size: 8.5px;
+    font-size: 8px;
   }
 
   .radio-btn {
-    padding: 5px 0;
-    font-size: 9px;
+    padding: 4px 0;
+    font-size: 8.5px;
   }
 
   .tuner-glass {
@@ -463,15 +438,19 @@
   }
 
   .freq-numbers {
-    font-size: 8px;
+    font-size: 7.5px;
   }
 
-  .freq-bands {
-    font-size: 7px;
+  .dial-track {
+    height: 12px;
   }
 
   .tuner-needle {
-    height: 18px;
+    height: 16px;
+  }
+
+  .freq-bands {
+    font-size: 6.5px;
   }
 
   .controls-row {
@@ -479,26 +458,55 @@
   }
 
   .rotary-knob {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
   }
 
   .knob-indicator {
-    top: 3px;
-    width: 2.5px;
-    height: 8px;
+    top: 2px;
+    width: 2px;
+    height: 7px;
   }
 
   .knob-label {
-    font-size: 6.5px;
+    font-size: 6px;
+  }
+
+  .radio-maker-tag {
+    font-size: 5.5px;
+    letter-spacing: 2.5px;
+    padding-left: 2.5px;
   }
 
   .vintage-brand {
-    font-size: 9.5px;
+    font-size: 8.5px;
   }
 
   .switch-btn {
-    padding: 3px 6px;
-    font-size: 9px;
+    padding: 2px 4px;
+    font-size: 8px;
+  }
+}
+
+/* Extra Small Phones (e.g. iPhone SE / < 380px) */
+@media (max-width: 380px) {
+  .hero-script {
+    font-size: 3.3rem;
+  }
+
+  .hero-bold {
+    font-size: 0.95rem;
+    letter-spacing: 5px;
+    margin-top: -13px;
+  }
+
+  .radio-inner-panel {
+    grid-template-columns: 110px 1fr;
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .art-frame {
+    height: 70px;
   }
 }
